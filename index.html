@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <link rel="icon" href="data:," />
+    <title>ARSIP KREATIF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css">
+  </head>
+  <body>
+    <!-- STRIP BAHASA: paling atas halaman di mobile -->
+    <div class="lang-strip" role="group" aria-label="Bahasa / Language">
+      <span class="lang-label">Bahasa · Language</span>
+      <div class="lang-toggle" role="group" aria-label="Bahasa / Language">
+        <button type="button" id="langIdT" aria-pressed="true">ID</button>
+        <button type="button" id="langEnT" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <header class="nav">
+      <div class="wrap nav-in">
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Buka menu navigasi"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="menuLabel">Menu</span></button>
+        <a class="brand logo" href="#atas"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M34 12.1 A15.5 15.5 0 1 0 34 35.9" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><rect x="34.5" y="20.5" width="7" height="7" transform="rotate(45 38 24)" style="fill:var(--brass)"/></svg>ARSIP<b>·</b>KREATIF</a>
+        <nav class="nav-links" aria-label="Utama">
+          <div class="nav-drop">
+            <button class="nav-drop-btn" id="catDropBtn" type="button" aria-expanded="false" aria-controls="catDrop"><span data-i18n="navCats">Kategori Desain</span> ▾</button>
+            <div class="nav-drop-panel" id="catDrop"></div>
+          </div>
+          <a href="#katalog" data-i18n="navCatalog">Katalog Website</a>
+          <a href="#keunggulan" data-i18n="navAdv">Keunggulan</a>
+          <a href="#harga" data-i18n="navPricing">Paket File &amp; Harga</a>
+          <a href="#produk" data-i18n="navProducts">Produk Digital</a>
+          <a href="#afiliasi" data-i18n="navAffiliate">Afiliasi</a>
+          <a href="#pembayaran" data-i18n="navPay">Pembayaran</a>
+          <a href="#akses" data-i18n="navAccess">Akses Saya</a>
+          <a href="#panduan" data-i18n="navGuide">Panduan Pasang</a>
+          <a href="#publikasi" data-i18n="navPublish">Publikasi App</a>
+          <a href="#brandkit" data-i18n="navBrand">Brand Kit</a>
+          <a href="#keamanan" data-i18n="navSecurity">Keamanan</a>
+          <a href="#faq" data-i18n="navFaq">FAQ</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Bahasa / Language">
+          <button type="button" id="langId" aria-pressed="true">ID</button>
+          <button type="button" id="langEn" aria-pressed="false">EN</button>
+        </div>
+        <button class="btn btn-line nav-cta signin-btn" id="signInBtn" type="button" data-i18n="navSignIn">Masuk</button>
+        <a class="btn btn-solid nav-cta" href="#kontak" data-i18n="navStart">Pesan File</a>
+      </div>
+    </header>
+
+    <!-- MENU MOBILE: drawer kiri + submenu kategori -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Menu navigasi">
+      <div class="drawer-head">
+        <span class="brand">ARSIP<b style="color:var(--brass);font-weight:400">·</b>KREATIF</span>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="Tutup menu">✕</button>
+      </div>
+      <p class="drawer-note" data-i18n-html="drawerNote"><strong>Yang dijual di sini: file template website.</strong> Bukan makanan, bukan baju, bukan barang fisik. Foto pada contoh hanya isi tampilan template untuk jenis usaha tersebut.</p>
+      <nav aria-label="Menu">
+        <div class="drawer-row"><a class="drawer-link" href="#katalog" data-i18n="navCatalog">Katalog Website</a></div>
+        <div id="drawerCatsAcc"></div>
+        <div class="drawer-row"><a class="drawer-link" href="#keunggulan" data-i18n="navAdv">Keunggulan</a></div>
+        <div class="drawer-row"><a class="drawer-link" href="#harga" data-i18n="navPricing">Paket File &amp; Harga</a></div>
+        <div class="drawer-row"><a class="drawer-link" href="#produk" data-i18n="navProducts">Produk Digital</a></div>
+        <div class="drawer-row"><a class="drawer-link" href="#afiliasi" data-i18n="navAffiliate">Afiliasi</a></div>
+        <div class="drawer-row"><a class="drawer-link" href="#pembayaran" data-i18n="navPay">Pembayaran</a></div>
+        <div class="drawer-row"><a class="drawer-link" href="#akses" data-i18n="navAccess">Akses Saya</a></div>
+        <div class="drawer-row"><a class="drawer-link" href="#panduan" data-i18n="navGuide">Panduan Pasang</a></div>
+        <div class="drawer-row"><a class="drawer-link" href="#publikasi" data-i18n="navPublish">Publikasi App</a></div>
+        <div class="drawer-row"><a class="drawer-link" href="#brandkit" data-i18n="navBrand">Brand Kit</a></div>
+        <div class="drawer-row"><a class="drawer-link" href="#keamanan" data-i18n="navSecurity">Keamanan</a></div>
+        <div class="drawer-row"><a class="drawer-link" href="#faq" data-i18n="navFaq">FAQ</a></div>
+      </nav>
+      <div class="drawer-actions">
+        <button class="btn btn-line" id="signInBtnM" type="button" data-i18n="navSignIn">Masuk</button>
+        <a class="btn btn-brass" href="#kontak" data-i18n="navStart">Pesan File</a>
+      </div>
+      <div class="drawer-lang">
+        <span class="appear-label">Bahasa</span>
+        <div class="lang-toggle" role="group" aria-label="Bahasa / Language">
+          <button type="button" id="langIdM" aria-pressed="true">ID</button>
+          <button type="button" id="langEnM" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- TAMPILAN: wallpaper + tema manual -->
+    <div class="appear-bar">
+      <div class="wrap appear">
+        <span class="appear-label" data-i18n="wpLabel">Warna latar</span>
+        <div class="wp-picker" role="group" aria-label="Wallpaper">
+          <button type="button" class="wp-dot" data-wp="default" aria-pressed="true" style="--dot:#FAF8F3"></button>
+          <button type="button" class="wp-dot" data-wp="krem" aria-pressed="false" style="--dot:#EFDFC0"></button>
+          <button type="button" class="wp-dot" data-wp="sage" aria-pressed="false" style="--dot:#CBDFC6"></button>
+          <button type="button" class="wp-dot" data-wp="langit" aria-pressed="false" style="--dot:#C3D6E8"></button>
+          <button type="button" class="wp-dot" data-wp="mawar" aria-pressed="false" style="--dot:#EFCFC6"></button>
+        </div>
+        <div class="lang-toggle theme-toggle" role="group" aria-label="Tema / Theme">
+          <button type="button" id="themeLight" aria-pressed="true" data-i18n="themeLight">Terang</button>
+          <button type="button" id="themeDark" aria-pressed="false" data-i18n="themeDark">Gelap</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="atas">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="brand-lockup">
+              <svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M34 12.1 A15.5 15.5 0 1 0 34 35.9" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><rect x="34.5" y="20.5" width="7" height="7" transform="rotate(45 38 24)" style="fill:var(--brass)"/></svg>
+              <div><span class="wm">ARSIP<b>·</b>KREATIF</span><span class="tag" data-i18n="heroKicker">Website &amp; Produk Digital</span></div>
+            </div>
+            <h1 data-i18n-html="heroTitle">Website yang terlihat <span class="accent-i">mahal,</span><br />dibangun untuk menjual.</h1>
+            <p class="hero-line" data-i18n="heroLine">File digital desain website siap pakai, 16 kategori, 320 desain.</p>
+            <p class="lead" data-i18n="heroLead">ARSIP KREATIF menjual file desain website untuk semua kategori bisnis. Isinya file UX/UI lengkap, mockup tampilan beserta seluruh isinya, dari marketplace sampai undangan digital, plus file mentah siap pakai untuk tim dan agen AI Anda. Kami jual file saja: bukan jasa, bukan hosting, bukan pembuatan custom. Pembayaran hanya dengan crypto dari wallet Anda sendiri. Login dan verifikasi on-chain masih segera hadir dan belum aktif, jadi pesan lewat formulir Pesan File, lalu file Anda terima bersama paket setelah pembayaran terkonfirmasi.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-solid" href="#katalog" data-i18n="heroCta1">Lihat Katalog Desain</a>
+              <a class="btn btn-line" href="#panduan" data-i18n="heroCta2">Cara Pemasangan</a>
+            </div>
+            <p class="hero-file-note" data-i18n-html="heroFileNote"><strong>Yang kamu beli adalah file digital.</strong> File saja, bukan jasa hosting dan bukan pembuatan website custom. Kamu membeli file desainnya, lalu kamu pasang sendiri mengikuti panduan. File dikirim bersama paket setelah pembayaran crypto kamu terkonfirmasi.</p>
+            <p class="qa-strip" data-i18n-html="qaStrip"><strong>Setiap file diuji sebelum dijual</strong>, tampilan diperiksa satu per satu, tautan &amp; tombol dicoba, tata letak dicek di ponsel dan desktop, dan isi paket dicocokkan dengan daftar isinya. File yang belum lolos uji tidak tampil sebagai tersedia.</p>
+            <div class="hero-stats">
+              <div><strong>16</strong><span data-i18n="stat1">kategori desain website</span></div>
+              <div><strong>3</strong><span data-i18n="stat2">lini produk dalam satu studio</span></div>
+              <div><strong>100%</strong><span data-i18n="stat3">file sumber diserahkan ke klien</span></div>
+            </div>
+          </div>
+          <div class="hero-img">
+            <div class="hero-mock" id="heroMock" role="img" aria-label="Contoh tampilan desain Landing Page Premium"></div>
+            <div class="hero-tag" data-i18n-html="heroTag">Contoh tampilan: <em>Landing Page Premium</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </div>
+
+      <!-- KATALOG -->
+      <section id="katalog">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="catKicker">Katalog Website</p>
+            <h2 data-i18n="catTitle">Pilih kategori, lihat contoh tampilannya</h2>
+            <p data-i18n="catLead">Setiap kategori tersedia dalam beberapa versi gaya. Klik detail untuk membandingkan versi dan melihat isi file-nya secara lengkap sebelum membeli. Yang dijual di sini adalah file digital, file desainnya yang Anda beli, bukan jasa pembuatan dan bukan hosting.</p>
+          </div>
+          <p class="sell-note" data-i18n-html="sellNote"><strong>Kami menjual file template website, bukan barang fisik.</strong> Foto makanan, pakaian, rumah, dan lainnya pada contoh adalah isi tampilan di dalam template untuk jenis usaha itu. Kategori Restaurant, misalnya, adalah template website untuk usaha restoran, bukan makanan yang dijual.</p>
+          <div class="chips" id="chips" role="group" aria-label="Filter kategori">
+            <button class="chip" data-filter="semua" aria-pressed="true" data-i18n="chipAll">Semua</button>
+            <button class="chip" data-filter="commerce" aria-pressed="false">Commerce</button>
+            <button class="chip" data-filter="bisnis" aria-pressed="false" data-i18n="chipBiz">Bisnis</button>
+            <button class="chip" data-filter="kreatif" aria-pressed="false" data-i18n="chipCreative">Kreatif &amp; Konten</button>
+            <button class="chip" data-filter="layanan" aria-pressed="false" data-i18n="chipService">Layanan &amp; Booking</button>
+          </div>
+          <div class="grid" id="catalogGrid"></div>
+          <p class="catalog-note" data-i18n="catNote">Semua tampilan di katalog ini adalah contoh desain orisinal ARSIP KREATIF untuk menunjukkan gaya dan struktur tiap kategori, bukan proyek klien. Foto pada contoh bersifat ilustrasi suasana kategori.</p>
+          <p class="catalog-note" data-i18n="catDepth">Setiap desain bukan cuma halaman depan: strukturnya lengkap sampai ke dalam, halaman produk, keranjang, checkout, sampai panel admin mandiri, dan struktur lengkapnya bisa Anda periksa di detail tiap kategori sebelum membeli. Target koleksi kami 20 desain per kategori; yang tampil di katalog hanya desain yang sudah selesai dan lolos uji.</p>
+        </div>
+      </section>
+
+      <!-- PILIH KATEGORI: satu kategori tampil per tampilan -->
+      <div class="wrap cat-pick" id="koleksi">
+        <p class="kicker" data-i18n="pickKicker">Koleksi Desain per Kategori</p>
+        <div class="cat-tabs" id="catTabs" role="group" aria-label="Pilih kategori desain"></div>
+      </div>
+
+      <!-- KOLEKSI MARKETPLACE: 20 DESAIN -->
+      <section id="marketplace" class="collection-sec active" data-cat="mp" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="mpKicker">Koleksi Website Marketplace</p>
+            <h2 data-i18n="mpTitle">20 desain Website Marketplace, selesai & teruji</h2>
+            <p data-i18n="mpLead">Kategori marketplace adalah kategori pertama yang koleksinya lengkap: 20 desain dengan niche dan gaya visual yang berbeda-beda. Klik kartu mana pun untuk membuka detail lengkapnya, struktur sisi pembeli, panel seller, panel admin, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="mpGrid"></div>
+          <p class="catalog-note" data-i18n="mpNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI COMPANY PROFILE: 20 DESAIN -->
+      <section id="perusahaan" class="collection-sec" data-cat="cp" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="cpKicker">Koleksi Website Company Profile</p>
+            <h2 data-i18n="cpTitle">20 desain Website Company Profile, selesai &amp; teruji</h2>
+            <p data-i18n="cpLead">Kategori company profile kini lengkap juga: 20 desain dengan niche dan gaya visual yang berbeda-beda, dari firma hukum sampai operator wisata. Klik kartu mana pun untuk membuka detail lengkapnya, struktur halaman publik, panel admin, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="cpGrid"></div>
+          <p class="catalog-note" data-i18n="cpNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI LANDING PAGE: 20 DESAIN -->
+      <section id="landingpage" class="collection-sec" data-cat="lp" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="lpKicker">Koleksi Website Landing Page</p>
+            <h2 data-i18n="lpTitle">20 desain Website Landing Page, selesai &amp; teruji</h2>
+            <p data-i18n="lpLead">Kategori landing page juga sudah lengkap: 20 desain dengan niche dan gaya visual yang berbeda-beda, dari SaaS analitik sampai peluncuran marketplace. Klik kartu mana pun untuk membuka detail lengkapnya, urutan seksi halaman, panel editor dan analitik, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="lpGrid"></div>
+          <p class="catalog-note" data-i18n="lpNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+
+      <!-- KOLEKSI FASHION STORE: 20 DESAIN -->
+      <section id="fashionstore" class="collection-sec" data-cat="fs" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="fsKicker">Koleksi Website Fashion</p>
+            <h2 data-i18n="fsTitle">20 desain Website Fashion, selesai &amp; teruji</h2>
+            <p data-i18n="fsLead">Kategori fashion store kini lengkap juga: 20 desain dengan niche dan gaya visual yang berbeda-beda, dari fashion wanita elegan sampai seragam kerja. Klik kartu mana pun untuk membuka detail lengkapnya, struktur halaman toko, panel admin toko, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="fsGrid"></div>
+          <p class="catalog-note" data-i18n="fsNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI RESTAURANT: 20 DESAIN -->
+      <section id="restaurant" class="collection-sec" data-cat="rt" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="rtKicker">Koleksi Website Restoran</p>
+            <h2 data-i18n="rtTitle">20 desain Website Restoran, selesai &amp; teruji</h2>
+            <p data-i18n="rtLead">Kategori restaurant juga sudah lengkap: 20 desain dengan niche dan gaya visual yang berbeda-beda, dari fine dining sampai food truck. Klik kartu mana pun untuk membuka detail lengkapnya, struktur halaman restoran, panel admin restoran lengkap dengan POS kasir, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="rtGrid"></div>
+          <p class="catalog-note" data-i18n="rtNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI CLINIC: 20 DESAIN -->
+      <section id="klinik" class="collection-sec" data-cat="cl" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="clKicker">Koleksi Website Klinik</p>
+            <h2 data-i18n="clTitle">20 desain Website Klinik, selesai &amp; teruji</h2>
+            <p data-i18n="clLead">Kategori clinic kini lengkap juga: 20 desain dengan niche dan gaya visual yang berbeda-beda, dari klinik umum sampai telemedicine. Klik kartu mana pun untuk membuka detail lengkapnya, struktur halaman klinik, panel admin klinik, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="clGrid"></div>
+          <p class="catalog-note" data-i18n="clNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI PROPERTY: 20 DESAIN -->
+      <section id="properti" class="collection-sec" data-cat="pr" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="prKicker">Koleksi Website Properti</p>
+            <h2 data-i18n="prTitle">20 desain Website Properti, selesai &amp; teruji</h2>
+            <p data-i18n="prLead">Kategori property juga sudah lengkap: 20 desain dengan niche dan gaya visual yang berbeda-beda, dari rumah subsidi sampai villa Bali. Klik kartu mana pun untuk membuka detail lengkapnya, struktur halaman properti, panel mandiri empat peran, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="prGrid"></div>
+          <p class="catalog-note" data-i18n="prNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI PORTOFOLIO: 20 DESAIN -->
+      <section id="portofolio" class="collection-sec" data-cat="pf" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="pfKicker">Koleksi Website Portofolio</p>
+            <h2 data-i18n="pfTitle">20 desain Website Portofolio, selesai &amp; teruji</h2>
+            <p data-i18n="pfLead">Kategori portofolio kini lengkap juga: 20 desain dengan niche dan gaya visual yang berbeda-beda, dari fotografer sampai studio kreatif. Klik kartu mana pun untuk membuka detail lengkapnya, struktur halaman portofolio, panel admin portofolio, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="pfGrid"></div>
+          <p class="catalog-note" data-i18n="pfNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI UNDANGAN DIGITAL: 20 DESAIN -->
+      <section id="undangan" class="collection-sec" data-cat="di" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="diKicker">Koleksi Website Undangan Digital</p>
+            <h2 data-i18n="diTitle">20 desain Website Undangan Digital, selesai &amp; teruji</h2>
+            <p data-i18n="diLead">Kategori undangan digital juga sudah lengkap: 20 desain dengan niche dan gaya visual yang berbeda-beda, dari pernikahan adat Jawa sampai baby shower. Klik kartu mana pun untuk membuka detail lengkapnya, struktur halaman undangan, panel admin undangan, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="diGrid"></div>
+          <p class="catalog-note" data-i18n="diNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI DASHBOARD: 20 DESAIN -->
+      <section id="dashboard" class="collection-sec" data-cat="db" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="dbKicker">Koleksi Website Dashboard</p>
+            <h2 data-i18n="dbTitle">20 desain Website Dashboard, selesai &amp; teruji</h2>
+            <p data-i18n="dbLead">Kategori dashboard kini lengkap juga: 20 desain dengan niche dan gaya visual yang berbeda-beda, dari analitik penjualan sampai metrik SaaS. Klik kartu mana pun untuk membuka detail lengkapnya, struktur app shell, data dan grafik, pengaturan, halaman auth, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="dbGrid"></div>
+          <p class="catalog-note" data-i18n="dbNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI BLOG: 20 DESAIN -->
+      <section id="blog" class="collection-sec" data-cat="bl" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="blKicker">Koleksi Website Blog</p>
+            <h2 data-i18n="blTitle">20 desain Website Blog, selesai &amp; teruji</h2>
+            <p data-i18n="blLead">Kategori blog melengkapi koleksinya: 20 desain dengan niche dan gaya visual yang berbeda-beda, dari blog teknologi sampai blog sejarah. Klik kartu mana pun untuk membuka detail lengkapnya, struktur sisi pembaca, panel admin blog, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="blGrid"></div>
+          <p class="catalog-note" data-i18n="blNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI SAAS DAN STARTUP: 20 DESAIN -->
+      <section id="saas" class="collection-sec" data-cat="ss" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="ssKicker">Koleksi Website SaaS</p>
+            <h2 data-i18n="ssTitle">20 desain Website SaaS, selesai &amp; teruji</h2>
+            <p data-i18n="ssLead">Kategori SaaS dan startup berisi 20 desain situs SaaS lengkap multi halaman, bukan landing page satu halaman: ada halaman fitur, harga, dokumentasi, blog, dan preview dashboard. Klik kartu mana pun untuk membuka detail lengkapnya, struktur halamannya sampai panel admin mandiri, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="ssGrid"></div>
+          <p class="catalog-note" data-i18n="ssNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI TRAVEL DAN HOTEL: 20 DESAIN -->
+      <section id="travel" class="collection-sec" data-cat="tv" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="tvKicker">Koleksi Website Travel</p>
+            <h2 data-i18n="tvTitle">20 desain Website Travel, selesai &amp; teruji</h2>
+            <p data-i18n="tvLead">Kategori travel dan hotel berisi 20 desain dengan niche dan gaya visual yang berbeda-beda, dari agen travel umum sampai agen tiket pesawat dan kereta. Klik kartu mana pun untuk membuka detail lengkapnya, struktur sisi wisatawan, area pelanggan, panel admin mandiri, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="tvGrid"></div>
+          <p class="catalog-note" data-i18n="tvNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI EDUCATION DAN KURSUS ONLINE: 20 DESAIN -->
+      <section id="education" class="collection-sec" data-cat="ed" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="edKicker">Koleksi Website Kursus</p>
+            <h2 data-i18n="edTitle">20 desain Website Kursus, selesai &amp; teruji</h2>
+            <p data-i18n="edLead">Kategori education dan kursus online berisi 20 desain situs kursus lengkap, bukan blog: ada katalog kursus, halaman instruktur, daftar harga, dan alur pendaftaran sampai pembayaran. Klik kartu mana pun untuk membuka detail lengkapnya, struktur halamannya sampai panel admin mandiri, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="edGrid"></div>
+          <p class="catalog-note" data-i18n="edNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI BERITA DAN MAJALAH: 20 DESAIN -->
+      <section id="berita" class="collection-sec" data-cat="nw" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="nwKicker">Koleksi Website Berita</p>
+            <h2 data-i18n="nwTitle">20 desain Website Berita, selesai &amp; teruji</h2>
+            <p data-i18n="nwLead">Kategori berita dan majalah berisi 20 desain portal berita multi seksi, bukan blog personal: ada berita utama, ticker breaking news, ruang iklan, dan banyak rubrik. Klik kartu mana pun untuk membuka detail lengkapnya, struktur halamannya sampai panel redaksi mandiri, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="nwGrid"></div>
+          <p class="catalog-note" data-i18n="nwNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSI AGENSI KREATIF DAN DIGITAL: 20 DESAIN -->
+      <section id="agensi" class="collection-sec" data-cat="ag" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tpl-pill" data-i18n="tplPill">Template Website · File Digital</span>
+            <p class="kicker" data-i18n="agKicker">Koleksi Website Agensi</p>
+            <h2 data-i18n="agTitle">20 desain Website Agensi, selesai &amp; teruji</h2>
+            <p data-i18n="agLead">Kategori agensi kreatif dan digital berisi 20 desain situs agensi jasa, bukan company profile korporat umum: ada studi kasus, daftar layanan, dan paket harga yang jelas untuk tiap niche jasa. Klik kartu mana pun untuk membuka detail lengkapnya, struktur halamannya sampai panel admin mandiri, dan varian gayanya.</p>
+            <p class="tpl-note" data-i18n="tplNote">Yang dijual file desain website, bukan makanan atau barang. Kamu dapat file lengkap yang siap dipasang.</p>
+          </div>
+          <div class="mp-grid" id="agGrid"></div>
+          <p class="catalog-note" data-i18n="agNote">Keenam belas kategori kini sudah mencapai 20 desain: marketplace, company profile, landing page, fashion store, restaurant, clinic, property, portfolio, digital invitation, dashboard, blog, SaaS dan startup, travel dan hotel, education dan kursus online, berita dan majalah, dan agensi kreatif dan digital. Koleksi perpustakaan mockup ARSIP KREATIF lengkap: 320 desain, 20 desain per kategori.</p>
+        </div>
+      </section>
+
+      <!-- KEUNGGULAN KAMI: mockup interaktif -->
+      <section id="keunggulan" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="advKicker">Keunggulan Kami</p>
+            <h2 data-i18n="advTitle">Kenapa file website dari ARSIP KREATIF</h2>
+            <p data-i18n="advLead">Klik tiap keunggulan untuk melihat buktinya di mockup. Ini yang kamu dapatkan di setiap file, di semua 16 kategori.</p>
+          </div>
+          <div class="adv-grid">
+            <div class="adv-list" id="advList"></div>
+            <div class="mock adv-mock"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url" data-i18n="advUrl">contoh.arsipkreatif/keunggulan</span></div><div class="adv-view" id="advView"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HARGA / JASA -->
+      <section id="harga" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="priceKicker">Paket File Website</p>
+            <h2 data-i18n="priceTitle">Semua yang dijual di sini adalah file</h2>
+            <p data-i18n="priceLead">Tidak ada jasa di studio ini, yang Anda beli selalu file digital yang lengkap dan siap pasang: file desain, kode, aset, dan panduannya. Bayar dengan crypto, simpan hash transaksi Anda, dan file dikirim bersama paket setelah pembayaran terkonfirmasi. Harga di bawah adalah harga contoh untuk gambaran; angka final selalu dikonfirmasi tertulis sebelum Anda membayar.</p>
+          </div>
+          <div class="tiers" id="tiers"></div>
+          <div class="addons">
+            <h3 data-i18n="addonsTitle">Produk &amp; Layanan Tambahan</h3>
+            <p data-i18n="addonsLead">Pelengkap agar brand tampil utuh, bisa dibeli terpisah atau digabung dengan paket website.</p>
+            <div id="addonsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUK DIGITAL -->
+      <section id="produk" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="dpKicker">Produk Digital: File Mentah</p>
+            <h2 data-i18n="dpTitle">Beli sekali, pakai untuk banyak proyek</h2>
+            <p data-i18n="dpLead">File sumber lengkap dengan lisensi penggunaan komersial untuk proyek Anda dan klien Anda. Dikirim sebagai arsip rapi dengan panduan pemasangan.</p>
+          </div>
+          <div class="duo" id="dpGrid"></div>
+        </div>
+      </section>
+
+      <!-- AFILIASI -->
+      <section id="afiliasi" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="affKicker">Program Afiliasi</p>
+            <h2 data-i18n="affTitle">Promosikan file kami, terima komisi crypto</h2>
+            <p data-i18n="affLead">Program afiliasi masih segera hadir dan belum berjalan, pendaftaran affiliator belum dibuka. Rencananya seperti affiliator TikTok Shop dan Tokopedia: Anda membagikan link dan video berisi file kami, dan setiap pembelian dari link Anda menghasilkan komisi. Komisi rencananya dibayar dalam crypto (USDC/USDT) ke wallet Anda setelah program aktif. Semua produknya file digital, jadi tidak ada stok dan tidak ada urusan pengiriman.</p>
+          </div>
+          <div class="steps" id="affSteps"></div>
+          <h3 style="font-size:1.35rem;margin:44px 0 18px" data-i18n="affTierTitle">Rencana komisi per kategori (angka contoh)</h3>
+          <div class="tiers" id="affTiers"></div>
+          <h3 style="font-size:1.35rem;margin:48px 0 10px" data-i18n="affVideoTitle">Video produk &amp; affiliator</h3>
+          <p style="color:var(--ink2);margin:0 0 22px;max-width:46rem" data-i18n="affVideoLead">Feed video vertikal seperti TikTok dan Tokopedia Play: tiap video memamerkan satu file lengkap dengan tag produknya. Slot di bawah disiapkan untuk video asli, video demo kami dan video affiliator pertama akan tampil di sini; kami tidak memasang video rekaan.</p>
+          <div class="aff-videos" id="affVideos"></div>
+          <p class="aff-note" data-i18n="affNote">Catatan: program afiliasi masih segera hadir dan belum berjalan. Video asli ditanam sebagai berkas video atau embed resmi TikTok/YouTube begitu tersedia. Angka komisi adalah angka contoh rencana program dan dikonfirmasi tertulis saat pendaftaran affiliator dibuka dan diproses.</p>
+          <div style="margin-top:22px"><button class="btn btn-brass" type="button" data-pick="Program Afiliasi: Daftar Affiliator" data-i18n="affJoin">Affiliator Segera Hadir</button></div>
+        </div>
+      </section>
+
+      <!-- PEMBAYARAN CRYPTO -->
+      <section id="pembayaran" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="payKicker">Pembayaran</p>
+            <h2 data-i18n="payTitle">Checkout: bayar dengan crypto</h2>
+            <p data-i18n="payLead">Pembayaran di toko ini hanya lewat crypto (USDC, USDT, ETH, BNB di jaringan EVM). Transfer ke alamat wallet penerimaan, lalu simpan hash transaksi Anda dan kirimkan bersama pesanan. Verifikasi on-chain belum aktif di halaman ini, jadi hash dicocokkan saat pesanan diproses dan file dikirim bersama paket setelah pembayaran terkonfirmasi. Login Google, wallet Privy, dan login wallet EVM masih segera hadir, belum bisa dipakai.</p>
+          </div>
+          <h3 style="font-size:1.25rem;margin-bottom:14px" data-i18n="payMethodsTitle">Metode pembayaran</h3>
+          <div class="pay-methods" id="payMethods"></div>
+          <div class="pay-grid">
+            <div class="pay-steps" id="paySteps"></div>
+            <div class="wallet-box">
+              <p class="wlabel" data-i18n="payWalletLabel">Alamat wallet penerimaan (EVM)</p>
+              <p class="wallet-addr" id="walletAddr">0x0000…0000</p>
+              <button class="btn btn-brass btn-small" id="copyWalletBtn" type="button" data-i18n="payCopy">Salin Alamat</button>
+              <div class="copy-ok" id="walletCopyOk" role="status"></div>
+              <p class="wnote" data-i18n="payWalletNote">Selalu cocokkan alamat ini dengan alamat yang kami sebutkan di pesan konfirmasi pesanan Anda. Transfer ke jaringan yang salah tidak dapat dikembalikan.</p>
+            </div>
+          </div>
+          <div class="verify-box" id="verifikasi">
+            <h3 data-i18n="verifyTitle">Sudah bayar? Simpan hash transaksi Anda</h3>
+            <p data-i18n="verifyLead">Setelah transfer, salin hash transaksi (tx hash) dari wallet atau explorer Anda dan simpan baik baik. Verifikasi on-chain belum aktif di halaman ini, jadi tombol di bawah hanya memeriksa format hash dan tidak membuka akses apa pun. Hash Anda dicocokkan saat pesanan diproses, lalu file dikirim bersama paket setelah pembayaran terkonfirmasi.</p>
+            <div class="verify-row">
+              <select id="verifyProduct" aria-label="Produk"></select>
+              <input type="text" id="verifyHash" data-i18n-ph="verifyPh" placeholder="Tempel tx hash di sini, contoh: 0x…" autocomplete="off" spellcheck="false" />
+              <button class="btn btn-brass" id="verifyBtn" type="button" data-i18n="verifyBtn">Periksa Format Hash</button>
+            </div>
+            <div class="verify-status" id="verifyStatus" role="status"></div>
+            <p class="verify-note" data-i18n="verifyNote">Panel ini hanya memeriksa format hash di perangkat Anda. Verifikasi on-chain (jumlah, alamat tujuan, dan jaringan) belum aktif karena indexer dan backend belum terhubung. Akses file tetap terkunci sampai backend verifikasi terhubung, lihat Panduan Pemasangan langkah 5 sampai 6.</p>
+          </div>
+          <p class="not-hosting" data-i18n-html="notHosting"><strong>Kami bukan penyedia hosting.</strong> ARSIP KREATIF menyediakan file website, mockup desain, dan aset digital dengan branding Anda, seperti membeli desain jadi, bukan menyewa server. Hosting dan domain tetap milik dan kendali Anda sendiri; cara pasang &amp; rekomendasi deploy ada di Panduan Pemasangan.</p>
+        </div>
+      </section>
+
+      <!-- AKSES SAYA -->
+      <section id="akses" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="accessKicker">Akses Saya</p>
+            <h2 data-i18n="accessTitle">File yang Anda beli, terkunci sampai verifikasi aktif</h2>
+            <p data-i18n="accessLead">Bagian ini menampilkan daftar file pesanan Anda. Login dan verifikasi on-chain belum aktif, jadi semua file masih terkunci di halaman ini. Setelah pembayaran terkonfirmasi, file Anda dikirim bersama paket pesanan, bukan diunduh dari halaman ini.</p>
+          </div>
+          <div class="access-grid" id="accessGrid"></div>
+          <p class="catalog-note" data-i18n="accessNote">Daftar di atas hanya tampilan. Akses file tetap terkunci sampai backend verifikasi terhubung saat pemasangan penuh. File yang sudah dibayar dikirim bersama paket setelah pembayaran terkonfirmasi.</p>
+        </div>
+      </section>
+
+      <!-- LINI KEAMANAN -->
+      <section id="keamanan" class="band">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="secKicker">Arsip Kreatif Security: Lini Terpisah</p>
+            <h2 data-i18n="secTitle">File &amp; jasa keamanan untuk pemburu celah</h2>
+            <p data-i18n="secLead">Lini keamanan berdiri sendiri dengan harga dan lisensi yang berbeda dari produk studio. Isinya perangkat kerja audit keamanan aplikasi web untuk penggunaan yang sah: program bug bounty resmi, pentest berizin, dan riset pertahanan.</p>
+          </div>
+          <div class="sec-grid" id="secGrid"></div>
+          <p class="band-note" data-i18n="secNote">Catatan lisensi: materi lini keamanan hanya untuk pengujian pada sistem milik sendiri atau yang memberi izin tertulis. Harga lini ini tidak dapat digabung dengan promo lini studio.</p>
+
+          <div class="testi">
+            <h3 data-i18n="demoTitle">Video demo: pengujian terhadap website uji kami sendiri</h3>
+            <p data-i18n="demoLead">Slot di bawah ini disiapkan untuk video contoh penggunaan file lini keamanan terhadap website uji milik ARSIP KREATIF sendiri, situs yang memang kami bangun untuk diuji, bukan situs milik orang lain. Videonya diisi begitu rekamannya selesai dibuat.</p>
+            <div class="tslot" style="aspect-ratio:16/7"><div class="play" aria-hidden="true"></div><strong data-i18n="demoSlot">Video Demo: Website Uji Sendiri</strong><span data-i18n="demoSoon">Segera hadir, menunggu rekaman demo asli</span></div>
+          </div>
+
+          <div class="testi">
+            <h3 data-i18n="testiTitle">Testimoni video klien</h3>
+            <p data-i18n="testiLead">Kami menyiapkan ruang khusus untuk video testimoni asli dari klien lini keamanan. Slot di bawah ini akan diisi begitu video pertama kami terima, kami tidak menampilkan testimoni rekaan.</p>
+            <div class="testi-grid" id="testiGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROSES -->
+      <section id="proses">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="procKicker">Cara Kerja</p>
+            <h2 data-i18n="procTitle">Dari pilih file sampai file di tangan Anda</h2>
+          </div>
+          <div class="steps" id="procSteps"></div>
+        </div>
+      </section>
+
+      <!-- PANDUAN PEMASANGAN -->
+      <section id="panduan" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="guideKicker">Panduan Pemasangan</p>
+            <h2 data-i18n="guideTitle">Panel siap pasang: tayangkan sendiri, tanpa ribet</h2>
+            <p data-i18n="guideLead">Situs ini dirancang sebagai panel jadi yang tinggal dipasang ke klien. Ikuti langkah berikut dari awal sampai tayang; tidak ada langkah yang mengharuskan menghubungi kami.</p>
+          </div>
+          <div class="gsteps" id="guideSteps"></div>
+          <div class="hardening">
+            <h3 data-i18n="hardTitle">Keamanan panel ini, sudah ditinjau &amp; diuji sendiri</h3>
+            <ul id="hardList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLIKASI APLIKASI -->
+      <section id="publikasi" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="pubKicker">Catatan Deploy &amp; Publikasi</p>
+            <h2 data-i18n="pubTitle">Dari website jadi aplikasi di Play Store &amp; App Store</h2>
+            <p data-i18n="pubLead">Panel ini situs statis, jadi jalur tercepat ke toko aplikasi adalah membungkusnya sebagai PWA lalu menerbitkannya sebagai aplikasi. Catatan langkahnya di bawah, kerjakan setelah situs tayang (lihat Panduan Pemasangan).</p>
+          </div>
+          <div class="gsteps" id="pubSteps"></div>
+          <div class="hardening">
+            <h3 data-i18n="pubCostTitle">Biaya &amp; persiapan (ringkasan jujur)</h3>
+            <ul id="pubCosts"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- BRAND KIT & LISENSI -->
+      <section id="brandkit" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="bkKicker">Brand Kit &amp; Lisensi</p>
+            <h2 data-i18n="bkTitle">Logo, warna, font, dan aturan pakainya</h2>
+            <p data-i18n="bkLead">Kit ini merangkum identitas ARSIP KREATIF beserta aturan lisensinya, ditulis apa adanya. Pembeli bisa membaca persis apa yang termasuk di dalam kit, hak apa yang mereka dapat dari file yang dibeli, dan hak apa yang tetap milik pemilik toko.</p>
+          </div>
+          <div class="bk-grid">
+            <div class="bk-card">
+              <h3 data-i18n="bkLogoTitle">Logo ARSIP KREATIF</h3>
+              <div class="bk-logo dark"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M34 12.1 A15.5 15.5 0 1 0 34 35.9" fill="none" style="stroke:var(--band-text)" stroke-width="4.5" stroke-linecap="round"/><rect x="34.5" y="20.5" width="7" height="7" transform="rotate(45 38 24)" style="fill:var(--brass-soft)"/></svg><span class="wm">ARSIP<b>·</b>KREATIF</span></div>
+              <div class="bk-logo light"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M34 12.1 A15.5 15.5 0 1 0 34 35.9" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><rect x="34.5" y="20.5" width="7" height="7" transform="rotate(45 38 24)" style="fill:var(--brass)"/></svg><span class="wm">ARSIP<b>·</b>KREATIF</span></div>
+              <p class="bk-small" data-i18n="bkLogoNote">Logo mark tetap sama, hanya nama yang berubah dari nama sebelumnya. Versi terang dipakai di latar gelap, versi gelap dipakai di latar terang.</p>
+              <h3 style="margin-top:24px" data-i18n="bkPalTitle">Palet warna</h3>
+              <div class="swatches" id="bkPalette"></div>
+              <p class="bk-small" data-i18n="bkFontNote">Font: Marcellus untuk judul, Manrope untuk teks isi, dan Cormorant Garamond italic untuk aksen kata tertentu.</p>
+            </div>
+            <div class="bk-card">
+              <h3 data-i18n="bkKitTitle">Isi brand kit</h3>
+              <ul class="bk-list" id="bkKit"></ul>
+              <h3 style="margin-top:24px" data-i18n="bkRulesTitle">Aturan pakai logo</h3>
+              <ul class="bk-list" id="bkRules"></ul>
+            </div>
+          </div>
+          <div class="bk-grid" style="margin-top:22px">
+            <div class="bk-card">
+              <h3 data-i18n="bkLogoLicTitle">Lisensi logo &amp; brand</h3>
+              <ul class="bk-list" id="bkLogoLic"></ul>
+            </div>
+            <div class="bk-card">
+              <h3 data-i18n="bkFileLicTitle">Lisensi file produk</h3>
+              <ul class="bk-list" id="bkFileLic"></ul>
+            </div>
+          </div>
+          <p class="bk-note" data-i18n="bkDraftNote">Catatan jujur: brand ini belum final. Domain website belum dibeli, jadi nama dan logo masih bisa berubah setelah domain resmi didapat. Aturan lisensi di atas berlaku untuk brand yang tampil di halaman ini.</p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="faqKicker">Sering Ditanyakan</p>
+            <h2 data-i18n="faqTitle">Sebelum Anda memesan</h2>
+          </div>
+          <div class="faq" id="faqList"></div>
+        </div>
+      </section>
+
+      <!-- KONTAK / BRIEF -->
+      <section id="kontak" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-i18n="ctKicker">Pesan File</p>
+            <h2 data-i18n="ctTitle">Susun pesanan file Anda dalam semenit</h2>
+            <p data-i18n="ctLead">Isi formulir pemesanan ini, lalu salin ringkasan pesanannya dan kirimkan ke kami. Ingat: yang Anda pesan adalah file digital, bukan jasa dan bukan hosting. Setelah pembayaran crypto Anda terkonfirmasi, file dikirim bersama paket pesanan Anda.</p>
+          </div>
+          <div class="brief-grid">
+            <form class="brief" id="briefForm">
+              <label class="f"><span data-i18n="fName">Nama / nama usaha</span>
+                <input type="text" id="fNama" data-i18n-ph="fNamePh" placeholder="cth. Toko Berkah Jaya" autocomplete="name" />
+              </label>
+              <label class="f"><span data-i18n="fContact">Kontak yang bisa dihubungi</span>
+                <input type="text" id="fKontak" data-i18n-ph="fContactPh" placeholder="Nomor WhatsApp atau email" />
+              </label>
+              <label class="f"><span data-i18n="fNeed">Saya tertarik pada</span>
+                <select id="fProduk"></select>
+              </label>
+              <label class="f"><span data-i18n="fBudget">Perkiraan anggaran</span>
+                <select id="fBudget"></select>
+              </label>
+              <label class="f"><span data-i18n="fMsg">Ceritakan kebutuhan Anda</span>
+                <textarea id="fPesan" data-i18n-ph="fMsgPh" placeholder="cth. Saya butuh toko online untuk produk fashion, sekitar 50 produk, pembayaran crypto…"></textarea>
+              </label>
+              <button type="submit" class="btn btn-brass" data-i18n="fSubmit">Susun Pesanan Saya</button>
+            </form>
+            <div class="brief-out">
+              <h3 data-i18n="outTitle">Ringkasan Pesanan</h3>
+              <pre id="briefText">Ringkasan pesanan akan muncul di sini setelah formulir diisi…</pre>
+              <button class="btn btn-solid" id="copyBtn" type="button" style="background:var(--brass);color:#fff" data-i18n="copyBtn">Salin Pesanan</button>
+              <div class="copy-ok" id="copyOk" role="status"></div>
+              <p class="hint" data-i18n="ctHint">Tempel ringkasan pesanan ini ke pesan WhatsApp atau email Anda ke studio. Kami membalas maksimal 1×24 jam kerja dengan total pembayaran dan langkah verifikasi hash-nya.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-in">
+        <div>
+          <span class="brand logo"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M34 12.1 A15.5 15.5 0 1 0 34 35.9" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><rect x="34.5" y="20.5" width="7" height="7" transform="rotate(45 38 24)" style="fill:var(--brass)"/></svg>ARSIP<b>·</b>KREATIF</span>
+          <p data-i18n="footDesc">Toko file digital: paket file website semua kategori, file mentah untuk developer dan agen AI, serta lini file keamanan terpisah untuk audit dan bug bounty. Kami jual file saja, bukan jasa, bukan hosting.</p>
+        </div>
+        <p data-i18n="footRights">© 2026 ARSIP KREATIF. Harga pada halaman ini adalah harga contoh; harga final dikonfirmasi saat konsultasi.</p>
+      </div>
+    </footer>
+
+    <!-- MODAL DETAIL PRODUK -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <button class="modal-close" id="modalClose" aria-label="Tutup detail">✕</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <!-- PRATINJAU PENUH DESAIN (klik gambar) -->
+    <div class="overlay preview-overlay" id="previewOverlay" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+      <div class="modal pv-sheet">
+        <button class="modal-close" id="previewClose" aria-label="Tutup pratinjau">✕</button>
+        <div id="previewContent"></div>
+      </div>
+    </div>
+
+    <!-- MODAL LOGIN -->
+    <div class="overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="modal auth-modal">
+        <button class="modal-close" id="authClose" aria-label="Tutup login">✕</button>
+        <h3 id="authTitle" data-i18n="authTitle">Masuk ke ARSIP KREATIF</h3>
+        <p data-i18n="authLead">Login masih segera hadir dan belum aktif di halaman ini. Rencananya, masuk dengan Google akan membuatkan wallet crypto lewat Privy di belakang layar, tanpa install ekstensi dan tanpa seed phrase. Untuk sekarang, pesan file lewat formulir Pesan File tanpa perlu masuk.</p>
+        <div class="auth-btns">
+          <button class="btn btn-brass auth-btn" id="googleBtn" type="button"><span class="g" aria-hidden="true">G</span><span data-i18n="authGoogle">Masuk dengan Google via Privy (segera hadir)</span></button>
+          <button class="btn btn-line auth-btn" id="walletBtn" type="button"><span class="g" aria-hidden="true">◈</span><span data-i18n="authWallet">Hubungkan wallet EVM (segera hadir)</span></button>
+        </div>
+        <p style="margin:14px 0 0;font-size:.88rem;color:var(--muted)" data-i18n="authAltNote">Jalur EVM juga masih segera hadir. Setelah login aktif, Anda bisa menghubungkan wallet, membayar seperti biasa, lalu mengirim hash transaksinya untuk dicocokkan saat pesanan diproses.</p>
+        <ul class="auth-points">
+          <li data-i18n="authPoint1">Login Google dan wallet Privy otomatis masih segera hadir, belum aktif.</li>
+          <li data-i18n="authPoint2">Login wallet EVM juga segera hadir, belum bisa dihubungkan dari halaman ini.</li>
+          <li data-i18n="authPoint3">Setelah login dan verifikasi on-chain aktif, file yang sudah Anda beli tercatat di bagian Akses Saya. Saat ini file dikirim bersama paket setelah pembayaran terkonfirmasi.</li>
+        </ul>
+        <p class="ver-label" style="margin-top:20px" data-i18n="buyStepsTitle">Cara beli dalam 3 langkah</p>
+        <ul class="auth-points" style="margin-top:0">
+          <li data-i18n="buyStep1">Pesan lewat formulir Pesan File. Login Google, wallet Privy, dan wallet EVM masih segera hadir.</li>
+          <li data-i18n="buyStep2">Pilih file yang Anda mau, bayar dengan crypto, lalu kirim hash transaksi bersama pesanan Anda.</li>
+          <li data-i18n="buyStep3">Setelah pembayaran terkonfirmasi, file dikirim bersama paket pesanan Anda. Unduh langsung dari halaman ini belum tersedia.</li>
+        </ul>
+        <p class="auth-note" id="authNote" role="status"></p>
+      </div>
+    </div>
+
+    <!-- BOTTOM BAR HP: Beranda, Kategori, Pesan File, Masuk -->
+    <nav class="bottom-bar" aria-label="Navigasi bawah">
+      <a class="bb-item" href="#atas"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.5 12 4l8 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10v9.5h11V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="bbHome">Beranda</span></a>
+      <button class="bb-item" id="bbCat" type="button" aria-haspopup="true"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="bbCategory">Kategori</span></button>
+      <a class="bb-item bb-cta" href="#kontak"><span data-i18n="navStart">Pesan File</span></a>
+      <button class="bb-item" id="bbSignIn" type="button"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="navSignIn">Masuk</span></button>
+    </nav>
+
+    <script src="assets/js/imgdata-01.js"></script>
+<script src="assets/js/imgdata-02.js"></script>
+<script src="assets/js/imgdata-03.js"></script>
+<script src="assets/js/imgdata-04.js"></script>
+<script src="assets/js/imgdata-05.js"></script>
+<script src="assets/js/imgdata-06.js"></script>
+<script src="assets/js/imgdata-07.js"></script>
+<script src="assets/js/app.js"></script>
+  </body>
+</html>
